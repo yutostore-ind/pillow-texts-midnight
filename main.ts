@@ -20,6 +20,9 @@ function writeEntry(line: string): void {
   if (line.includes('\n') || line.includes('\r')) {
     throw new Error('entry must be a single line');
   }
+  if (!line.endsWith('.')) {
+    throw new Error('entry must finish with a period');
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   try {
     mkdirSync(outDir, { recursive: true });
